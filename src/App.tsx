@@ -15,6 +15,7 @@ import { ScreenshotShowcase } from './components/ScreenshotShowcase';
 import { TelegramAlertsShowcase } from './components/TelegramAlertsShowcase';
 import { BentoFeatureGrid } from './components/BentoFeatureGrid';
 import { ComparisonAndSync } from './components/ComparisonAndSync';
+import { DeveloperSupportSection } from './components/DeveloperSupportSection';
 import { FaqAndFooter } from './components/FaqAndFooter';
 import { OFFICIAL_LINKS } from './data/siteContent';
 
@@ -148,6 +149,11 @@ function LandingPageContent() {
           {/* Legacy Desktop vs Pharma Care + How Private Sync Works */}
           <ScrollReveal>
             <ComparisonAndSync />
+          </ScrollReveal>
+
+          {/* Independent Developer Support & Live UPI QR Generator */}
+          <ScrollReveal>
+            <DeveloperSupportSection />
           </ScrollReveal>
 
           {/* FAQ Accordion, Final CTA & Compliant Footer */}

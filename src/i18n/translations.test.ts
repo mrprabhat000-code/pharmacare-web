@@ -74,5 +74,9 @@ test('EN and HI translations cover every screenshot, Bento feature, comparison r
     assert.equal(dict.comparison.rows.length, 8);
     assert.equal(dict.faq.items.length, 9);
     assert.equal(dict.phoneMockup.chips.length, 4);
+    assert.ok(dict.nav.support.trim().length > 0);
+    assert.ok(dict.developerSupport.heading.trim().length > 0);
+    assert.ok(dict.developerSupport.developerName.includes('Prabhat Singh'));
+    assert.equal(dict.developerSupport.whySupportPoints.length, 3);
   }
 });

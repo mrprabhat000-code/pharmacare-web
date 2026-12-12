@@ -94,7 +94,7 @@ export function FaqAndFooter() {
                   <span>{t.finalCta.primaryBtn}</span>
                 </a>
                 <a
-                  href={OFFICIAL_LINKS.mailto}
+                  href="#support"
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-cyan-200 whitespace-nowrap"
                 >
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -135,6 +135,9 @@ export function FaqAndFooter() {
               <a href="index.html" className="hover:text-emerald-400 transition-colors">
                 {t.footer.home}
               </a>
+              <a href="#support" className="hover:text-emerald-400 transition-colors">
+                {t.nav.support}
+              </a>
               <a href="privacy.html" className="hover:text-emerald-400 transition-colors">
                 {t.footer.privacy}
               </a>
@@ -148,6 +151,12 @@ export function FaqAndFooter() {
                 className="hover:text-emerald-400 transition-colors"
               >
                 {t.footer.googlePlay}
+              </a>
+              <a
+                href={OFFICIAL_LINKS.phoneHref}
+                className="hover:text-emerald-400 transition-colors font-mono text-xs"
+              >
+                {OFFICIAL_LINKS.phoneDisplay}
               </a>
               <a
                 href={OFFICIAL_LINKS.mailto}

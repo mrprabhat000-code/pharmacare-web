@@ -3,6 +3,13 @@ export const OFFICIAL_LINKS = {
   website: 'https://mypharmacare.in/',
   email: 'mr.prabhat000@gmail.com',
   mailto: 'mailto:mr.prabhat000@gmail.com',
+  developerName: 'Prabhat Singh',
+  developerPhoto: 'https://mrprabhat000-code.github.io/pharmacare-notice/public_photo/photo_1797099233836.jpg',
+  phoneRaw: '9696971627',
+  phoneDisplay: '+91 9696971627',
+  phoneHref: 'tel:+919696971627',
+  whatsappHref: 'https://wa.me/919696971627?text=Hi%20Prabhat%2C%20I%20use%20Pharma%20Care%20app',
+  upiId: 'pharmacare@nyes',
   packageId: 'com.pharmacare.prabhat',
   appIcon: './assets/aistudio/icon_sample_teal_1796208209061__1__89aef5f3.jpg',
 };

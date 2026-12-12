@@ -49,6 +49,7 @@ export interface SiteDictionary {
     features: string;
     compare: string;
     faq: string;
+    support: string;
     downloadApp: string;
     privacyPolicy: string;
     termsOfService: string;
@@ -244,6 +245,40 @@ export interface SiteDictionary {
     heading: string;
     items: FaqItemCopy[];
   };
+  developerSupport: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    voluntaryNoticeTitle: string;
+    voluntaryNoticeBody: string;
+    developerCardEyebrow: string;
+    developerName: string;
+    developerRole: string;
+    callLabel: string;
+    whatsappLabel: string;
+    emailLabel: string;
+    copyPhoneAria: string;
+    copiedShort: string;
+    whySupportHeading: string;
+    whySupportPoints: string[];
+    qrStudioTitle: string;
+    qrStudioSubtitle: string;
+    payeeVerifiedLabel: string;
+    amountSelectorLabel: string;
+    anyAmountLabel: string;
+    customAmountLabel: string;
+    customAmountPlaceholder: string;
+    amountErrorInvalid: string;
+    amountErrorRange: string;
+    qrStatusAny: string;
+    qrStatusFixedPrefix: string;
+    upiIdLabel: string;
+    copyUpiBtn: string;
+    copiedUpiBtn: string;
+    payViaUpiAppBtn: string;
+    supportedAppsLabel: string;
+    qrCanvasAria: string;
+  };
   finalCta: {
     eyebrowPrefix: string;
     heading: string;
@@ -276,6 +311,7 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
       features: 'Features',
       compare: 'Compare',
       faq: 'FAQ',
+      support: 'Developer Support',
       downloadApp: 'Download App',
       privacyPolicy: 'Privacy Policy',
       termsOfService: 'Terms of Service',
@@ -873,6 +909,46 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
         },
       ],
     },
+    developerSupport: {
+      eyebrow: 'Independent Developer Support · 100% Optional',
+      heading: 'Support the Independent Creator Behind Pharma Care',
+      subheading:
+        'Pharma Care stays 100% Lifetime Free (₹0 forever) with zero ads and zero subscription lock-in. If the app saves time or money at your pharmacy counter, you can voluntarily support ongoing development via UPI.',
+      voluntaryNoticeTitle: 'Completely Voluntary — App Always Stays ₹0 Free',
+      voluntaryNoticeBody:
+        'Every billing, GST, inventory, Udhari, and Telegram alert feature remains unlocked forever whether you contribute or not.',
+      developerCardEyebrow: 'Direct Developer Contact',
+      developerName: 'Prabhat Singh',
+      developerRole: 'Independent Android Developer · Creator of Pharma Care',
+      callLabel: 'Call Developer',
+      whatsappLabel: 'WhatsApp',
+      emailLabel: 'Email',
+      copyPhoneAria: 'Copy developer phone number',
+      copiedShort: 'Copied',
+      whySupportHeading: 'How Your Support Helps Pharma Care',
+      whySupportPoints: [
+        'Keeps Pharma Care 100% free, ad-free, and independent without external investor pressure.',
+        'Supports regular Android, tablet, Windows, and GST invoice compliance updates.',
+        'Powers direct one-on-one developer help for store setups, thermal printers, and feedback.',
+      ],
+      qrStudioTitle: 'Scan UPI QR to Support',
+      qrStudioSubtitle: 'Live scannable UPI QR generated directly for Prabhat Singh',
+      payeeVerifiedLabel: 'Verified Payee',
+      amountSelectorLabel: 'Choose Voluntary Amount (Optional)',
+      anyAmountLabel: 'Any Amount',
+      customAmountLabel: 'Or enter custom amount (INR)',
+      customAmountPlaceholder: 'e.g. 151',
+      amountErrorInvalid: 'Enter a valid number (up to 2 decimal places).',
+      amountErrorRange: 'Enter an amount between ₹1 and ₹1,00,000.',
+      qrStatusAny: 'Open UPI QR · Enter any amount in your UPI app',
+      qrStatusFixedPrefix: 'Pre-filled amount:',
+      upiIdLabel: 'Official UPI ID',
+      copyUpiBtn: 'Copy UPI ID',
+      copiedUpiBtn: 'UPI ID Copied!',
+      payViaUpiAppBtn: 'Pay via UPI App',
+      supportedAppsLabel: 'Works with GPay · PhonePe · Paytm · BHIM · Any UPI App',
+      qrCanvasAria: 'UPI QR code for Prabhat Singh at pharmacare@nyes',
+    },
     finalCta: {
       eyebrowPrefix: '100% Lifetime Free · Package ID:',
       heading: 'Upgrade Your Pharmacy Counter to Fast, Private, Lifetime-Free GST Billing',
@@ -906,6 +982,7 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
       features: 'फीचर्स',
       compare: 'तुलना',
       faq: 'सवाल-जवाब',
+      support: 'डेवलपर सपोर्ट',
       downloadApp: 'ऐप डाउनलोड करें',
       privacyPolicy: 'प्राइवेसी पॉलिसी',
       termsOfService: 'सेवा की शर्तें',
@@ -1502,6 +1579,46 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
             'नहीं। Pharma Care (com.pharmacare.prabhat) केवल लाइसेंस प्राप्त केमिस्ट और मेडिकल स्टोर्स के लिए एक B2B इन्वेंट्री, स्टॉक प्रबंधन और GST बिलिंग सॉफ्टवेयर टूल है। यह कोई मेडिकल सलाह, इलाज, प्रिस्क्रिप्शन या ऑनलाइन दवा बिक्री प्रदान नहीं करता।',
         },
       ],
+    },
+    developerSupport: {
+      eyebrow: 'स्वतंत्र डेवलपर सपोर्ट · 100% स्वैच्छिक सहयोग',
+      heading: 'Pharma Care के स्वतंत्र डेवलपर को सपोर्ट करें',
+      subheading:
+        'Pharma Care बिना किसी विज्ञापन या सब्सक्रिप्शन के हमेशा के लिए 100% लाइफटाइम फ्री (₹0) है। यदि यह ऐप आपके मेडिकल स्टोर का समय और पैसा बचाता है, तो आप स्वेच्छा से UPI द्वारा आगे के विकास में सहयोग कर सकते हैं।',
+      voluntaryNoticeTitle: 'पूरी तरह स्वैच्छिक — ऐप हमेशा ₹0 फ्री रहेगा',
+      voluntaryNoticeBody:
+        'आप सहयोग करें या न करें, बिलिंग, GST, इन्वेंट्री, उधारी और टेलीग्राम अलर्ट के सभी फीचर्स हमेशा के लिए पूरी तरह मुफ्त रहेंगे।',
+      developerCardEyebrow: 'सीधा डेवलपर संपर्क',
+      developerName: 'प्रभात सिंह (Prabhat Singh)',
+      developerRole: 'स्वतंत्र एंड्रॉइड डेवलपर · Pharma Care के निर्माता',
+      callLabel: 'सीधे कॉल करें',
+      whatsappLabel: 'व्हाट्सएप',
+      emailLabel: 'ईमेल',
+      copyPhoneAria: 'डेवलपर का मोबाइल नंबर कॉपी करें',
+      copiedShort: 'कॉपी हुआ',
+      whySupportHeading: 'आपका सहयोग कैसे मदद करता है',
+      whySupportPoints: [
+        'Pharma Care को बिना विज्ञापन और बिना सब्सक्रिप्शन हमेशा के लिए 100% फ्री बनाए रखने में मदद करता है।',
+        'नए Android, टैबलेट, विंडोज और GST इनवॉइस अपडेट लगातार जारी रखने में सहयोग करता है।',
+        'थर्मल प्रिंटर सेटअप, स्टोर सहायता और नए फीचर सुझावों पर सीधे डेवलपर सपोर्ट को मजबूत बनाता है।',
+      ],
+      qrStudioTitle: 'UPI QR स्कैन करके सहयोग करें',
+      qrStudioSubtitle: 'प्रभात सिंह (pharmacare@nyes) के लिए तुरंत बना लाइव स्कैनेबल UPI QR',
+      payeeVerifiedLabel: 'सत्यापित प्राप्तकर्ता',
+      amountSelectorLabel: 'स्वैच्छिक राशि चुनें (वैकल्पिक)',
+      anyAmountLabel: 'कोई भी राशि',
+      customAmountLabel: 'या अपनी पसंद की राशि लिखें (₹)',
+      customAmountPlaceholder: 'जैसे 151',
+      amountErrorInvalid: 'कृपया सही संख्या दर्ज करें (अधिकतम 2 दशमलव तक)।',
+      amountErrorRange: 'कृपया ₹1 से ₹1,00,000 के बीच की राशि दर्ज करें।',
+      qrStatusAny: 'ओपन UPI QR · अपने UPI ऐप में कोई भी राशि भरें',
+      qrStatusFixedPrefix: 'चुनी गई राशि:',
+      upiIdLabel: 'आधिकारिक UPI ID',
+      copyUpiBtn: 'UPI ID कॉपी करें',
+      copiedUpiBtn: 'UPI ID कॉपी हो गई!',
+      payViaUpiAppBtn: 'UPI ऐप से पेमेंट करें',
+      supportedAppsLabel: 'GPay · PhonePe · Paytm · BHIM व सभी UPI ऐप्स पर कार्यरत',
+      qrCanvasAria: 'प्रभात सिंह (pharmacare@nyes) के लिए UPI QR कोड',
     },
     finalCta: {
       eyebrowPrefix: '100% लाइफटाइम फ्री · पैकेज ID:',

@@ -10,7 +10,6 @@ export function ScreenshotShowcase() {
   const sc = t.screenshots;
 
   const [filter, setFilter] = useState<FilterKey>('all');
-  const [selectedId, setSelectedId] = useState<string>(APP_SCREENSHOTS[0].id);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
 
   const filters: Array<{ id: FilterKey; label: string }> = [
@@ -40,30 +39,22 @@ export function ScreenshotShowcase() {
     return localizedScreens.filter((s) => s.category === filter);
   }, [filter, localizedScreens]);
 
-  const activeIndex = Math.max(
-    0,
-    filteredScreens.findIndex((s) => s.id === selectedId)
-  );
-  const activeScreen = filteredScreens[activeIndex] ?? filteredScreens[0];
-  const lightboxItem: AppScreenshotItem | null = lightboxId
-    ? localizedScreens.find((s) => s.id === lightboxId) ?? null
-    : null;
+  const lightboxIndex = lightboxId
+    ? filteredScreens.findIndex((s) => s.id === lightboxId)
+    : -1;
+  const lightboxItem: AppScreenshotItem | null =
+    lightboxIndex >= 0 ? filteredScreens[lightboxIndex] : null;
 
   const handleFilterChange = (nextFilter: FilterKey) => {
     setFilter(nextFilter);
-    const list =
-      nextFilter === 'all'
-        ? localizedScreens
-        : localizedScreens.filter((s) => s.category === nextFilter);
-    if (list.length > 0 && !list.some((s) => s.id === selectedId)) {
-      setSelectedId(list[0].id);
-    }
+    setLightboxId(null);
   };
 
-  const stepScreen = (delta: number) => {
+  const stepLightbox = (delta: number) => {
+    if (lightboxIndex < 0 || filteredScreens.length === 0) return;
     const nextIdx =
-      (activeIndex + delta + filteredScreens.length) % filteredScreens.length;
-    setSelectedId(filteredScreens[nextIdx].id);
+      (lightboxIndex + delta + filteredScreens.length) % filteredScreens.length;
+    setLightboxId(filteredScreens[nextIdx].id);
   };
 
   return (
@@ -107,165 +98,119 @@ export function ScreenshotShowcase() {
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-start">
-          {/* Featured Real App Frame */}
-          <div className="rounded-2xl obsidian-surface p-6 flex flex-col items-center lg:sticky lg:top-24">
-            <div className="relative w-full max-w-[300px] overflow-hidden rounded-[2rem] border border-slate-700/80 bg-slate-950 p-2 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-slate-900 flex items-center justify-center">
+        {/* Full-Width Real Android Screenshot Gallery Grid */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {filteredScreens.map((screen) => (
+            <button
+              key={screen.id}
+              type="button"
+              onClick={() => setLightboxId(screen.id)}
+              aria-label={`${sc.zoom}: ${screen.title}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0A1120]/75 backdrop-blur-md text-left transition-all duration-200 hover:-translate-y-1 hover:border-emerald-400/60 focus-visible:outline-2 focus-visible:outline-emerald-400"
+            >
+              <div className="relative aspect-[9/15] w-full overflow-hidden bg-slate-950 flex items-center justify-center">
                 <img
-                  src={activeScreen.src}
-                  alt={activeScreen.title}
-                  className={
-                    activeScreen.rotateCcw90
-                      ? 'w-[175%] max-w-none -rotate-90 object-contain'
-                      : 'h-full w-full object-cover object-top'
-                  }
+                  src={screen.src}
+                  alt={screen.title}
+                  loading="lazy"
                   referrerPolicy="no-referrer"
+                  className={
+                    screen.rotateCcw90
+                      ? 'w-[158%] max-w-none -rotate-90 object-contain transition-transform duration-300 group-hover:scale-105'
+                      : 'h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105'
+                  }
                 />
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-[#040812]/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                  <Maximize2 className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                  <span>{sc.zoom}</span>
+                </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxId(activeScreen.id)}
-                aria-label={`${sc.zoom}: ${activeScreen.title}`}
-                className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#040812]/90 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-emerald-400 hover:text-emerald-300"
-              >
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{sc.zoom}</span>
-              </button>
-            </div>
-
-            <div className="mt-5 flex w-full items-center justify-between gap-4 border-t border-slate-800/80 pt-4">
-              <button
-                type="button"
-                onClick={() => stepScreen(-1)}
-                aria-label={sc.prevAria}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <div className="text-center min-w-0">
-                <p className="truncate text-sm font-semibold text-white">{activeScreen.title}</p>
-                <p className="font-mono text-xs text-slate-400 tabular-nums">
-                  {activeIndex + 1} / {filteredScreens.length} · {activeScreen.categoryLabel}
-                </p>
+              <div className="flex flex-1 flex-col justify-between p-3.5">
+                <div>
+                  <p className="font-mono text-[10px] font-medium text-emerald-400">
+                    {screen.categoryLabel}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white leading-snug">
+                    {screen.title}
+                  </p>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                    {screen.caption}
+                  </p>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => stepScreen(1)}
-                aria-label={sc.nextAria}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Screen Details + Full Tall Screenshot Gallery Grid */}
-          <div className="space-y-6">
-            <div className="rounded-2xl obsidian-surface p-6">
-              <p className="font-mono text-xs text-emerald-400">{activeScreen.categoryLabel}</p>
-              <h3 className="mt-1.5 text-2xl font-bold text-white">{activeScreen.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                {activeScreen.caption}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-800/80 pt-4 text-xs font-mono text-cyan-300">
-                {activeScreen.highlights.map((item, idx) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    {idx > 0 && (
-                      <span aria-hidden="true" className="text-slate-600">
-                        ·
-                      </span>
-                    )}
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3">
-              {filteredScreens.map((screen) => {
-                const isSelected = screen.id === activeScreen.id;
-                return (
-                  <button
-                    key={screen.id}
-                    type="button"
-                    onClick={() => setSelectedId(screen.id)}
-                    aria-pressed={isSelected}
-                    className={`group overflow-hidden rounded-xl border text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                      isSelected
-                        ? 'border-emerald-400 bg-emerald-500/10 ring-1 ring-emerald-400/40'
-                        : 'border-slate-800 bg-[#0A1120]/70 hover:border-slate-600'
-                    }`}
-                  >
-                    <div className="aspect-[9/14] w-full overflow-hidden bg-slate-950 flex items-center justify-center">
-                      <img
-                        src={screen.src}
-                        alt={screen.title}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className={
-                          screen.rotateCcw90
-                            ? 'w-[155%] max-w-none -rotate-90 object-contain transition-transform duration-200 group-hover:scale-105'
-                            : 'h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105'
-                        }
-                      />
-                    </div>
-                    <div className="p-2.5">
-                      <p className="truncate text-xs font-semibold text-white">
-                        {screen.title}
-                      </p>
-                      <p className="truncate text-[10px] text-slate-400">
-                        {screen.categoryLabel}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Accessible Lightbox Modal */}
+      {/* Accessible Full-Size Lightbox Modal with Prev/Next */}
       {lightboxItem && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lightboxItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040812]/90 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040812]/92 p-4 backdrop-blur-md"
           onClick={() => setLightboxId(null)}
         >
           <div
-            className={`relative flex max-h-[92vh] w-full flex-col items-center rounded-2xl border border-slate-700/80 bg-[#0A1120] p-4 shadow-2xl ${
+            className={`relative flex max-h-[94vh] w-full flex-col items-center rounded-2xl border border-slate-700/80 bg-[#0A1120] p-4 sm:p-5 shadow-2xl ${
               lightboxItem.rotateCcw90 ? 'max-w-3xl' : 'max-w-md'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex w-full items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-white">{lightboxItem.title}</p>
-                <p className="text-xs text-slate-400">{lightboxItem.categoryLabel}</p>
+            <div className="mb-3 flex w-full items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] text-emerald-400">
+                  {lightboxIndex + 1} / {filteredScreens.length} · {lightboxItem.categoryLabel}
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-white">{lightboxItem.title}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxId(null)}
                 aria-label={sc.closePreviewAria}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:border-emerald-400"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:border-emerald-400"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="flex max-h-[78vh] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-2">
+
+            <div className="flex max-h-[68vh] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-2">
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.title}
                 referrerPolicy="no-referrer"
                 className={
                   lightboxItem.rotateCcw90
-                    ? 'max-h-[65vw] max-w-[65vh] -rotate-90 object-contain'
-                    : 'max-h-[75vh] w-auto object-contain'
+                    ? 'max-h-[60vw] max-w-[60vh] -rotate-90 object-contain'
+                    : 'max-h-[65vh] w-auto object-contain'
                 }
               />
+            </div>
+
+            <p className="mt-3 w-full text-xs leading-relaxed text-slate-300">
+              {lightboxItem.caption}
+            </p>
+
+            <div className="mt-4 flex w-full items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+              <button
+                type="button"
+                onClick={() => stepLightbox(-1)}
+                aria-label={sc.prevAria}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>{sc.prevAria}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => stepLightbox(1)}
+                aria-label={sc.nextAria}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300"
+              >
+                <span>{sc.nextAria}</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
