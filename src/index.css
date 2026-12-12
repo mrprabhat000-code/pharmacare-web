@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #040812;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #040812;
+    color: #f1f5f9;
+    letter-spacing: 0.01em;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  html[lang="hi"] body,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4 {
+    letter-spacing: 0;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle ambient aurora mesh fallback */
+.aurora-bg {
+  background-image:
+    radial-gradient(ellipse 68% 50% at 20% 0%, rgba(16, 185, 129, 0.14), transparent 62%),
+    radial-gradient(ellipse 58% 46% at 85% 12%, rgba(6, 182, 212, 0.13), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 50% 95%, rgba(16, 185, 129, 0.08), transparent 65%);
+}
+
+/* Full-website GPU-composited drifting aurora orbs */
+@keyframes orbFloatEmerald {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(8%, 7%, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes orbFloatCyan {
+  0%, 100% {
+    transform: translate3d(4%, 0%, 0) scale(1.04);
+    opacity: 0.76;
+  }
+  50% {
+    transform: translate3d(-9%, 9%, 0) scale(0.94);
+    opacity: 0.96;
+  }
+}
+
+@keyframes orbFloatTeal {
+  0%, 100% {
+    transform: translate3d(0%, 4%, 0) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6%, -8%, 0) scale(1.1);
+    opacity: 0.94;
+  }
+}
+
+@keyframes beamSweep {
+  0% {
+    transform: translate3d(-32%, -18%, 0) rotate(-14deg);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(26%, 12%, 0) rotate(-14deg);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(-32%, -18%, 0) rotate(-14deg);
+    opacity: 0.16;
+  }
+}
+
+@keyframes gridDriftSlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(72px, 72px, 0);
+  }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: blur(88px);
+}
+
+.ambient-orb-emerald {
+  top: -8%;
+  left: -6%;
+  width: 52vw;
+  height: 52vw;
+  min-width: 340px;
+  min-height: 340px;
+  max-width: 760px;
+  max-height: 760px;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(16, 185, 129, 0.2),
+    rgba(16, 185, 129, 0.06) 52%,
+    transparent 74%
+  );
+  animation: orbFloatEmerald 22s ease-in-out infinite;
+}
+
+.ambient-orb-cyan {
+  top: 26%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  min-width: 320px;
+  min-height: 320px;
+  max-width: 740px;
+  max-height: 740px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(6, 182, 212, 0.18),
+    rgba(6, 182, 212, 0.05) 54%,
+    transparent 74%
+  );
+  animation: orbFloatCyan 26s ease-in-out infinite;
+}
+
+.ambient-orb-teal {
+  bottom: -14%;
+  left: 24%;
+  width: 54vw;
+  height: 44vw;
+  min-width: 340px;
+  min-height: 280px;
+  max-width: 820px;
+  max-height: 620px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(16, 185, 129, 0.14),
+    rgba(14, 116, 144, 0.08) 48%,
+    transparent 74%
+  );
+  animation: orbFloatTeal 30s ease-in-out infinite;
+}
+
+.ambient-beam {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(16, 185, 129, 0.055) 47%,
+    rgba(6, 182, 212, 0.065) 52%,
+    transparent 62%
+  );
+  animation: beamSweep 24s ease-in-out infinite;
+}
+
+.ambient-grid-drift {
+  position: absolute;
+  inset: -72px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  will-change: transform;
+  animation: gridDriftSlow 32s linear infinite;
+}
+
+/* Magnetic spotlight bento card */
+.bento-spotlight {
+  position: relative;
+  background: rgba(10, 17, 32, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.14),
+    rgba(6, 182, 212, 0.07) 42%,
+    transparent 70%
+  );
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-spotlight:hover::before {
+  opacity: 1;
+}
+
+.bento-spotlight:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Gradient headline shimmer */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 7s ease infinite;
+}
+
+/* Sync flow dash animation */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.6s linear infinite;
+}
+
+/* Subtle glass card */
+.obsidian-surface {
+  background: rgba(10, 17, 32, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gradient-text,
+  .animate-flow-dash,
+  .ambient-orb,
+  .ambient-beam,
+  .ambient-grid-drift {
+    animation: none !important;
+  }
+}

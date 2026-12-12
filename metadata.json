@@ -1,0 +1,6 @@
+{
+  "name": "Pharma Care",
+  "description": "100% lifetime-free, offline-first pharmacy inventory, batch & expiry tracker, Udhari Khata, and retail/wholesale GST billing software for pharmacies and medical stores worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

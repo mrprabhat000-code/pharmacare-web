@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma Care — Pharmacy Billing, Inventory &amp; Udhari Software</title>
+  <meta name="description" content="Pharma Care is a free pharmacy management software for Android, Windows, and Web featuring GST &amp; thermal billing, medicine inventory, expiry alerts, Udhari Khata, and secure backup." />
+
+  <!-- ===================================================================== -->
+  <!-- GOOGLE SEARCH CONSOLE VERIFICATION TAG:                               -->
+  <!-- Search Console se mila <meta name="google-site-verification" ...>     -->
+  <!-- tag isi line ke neeche paste kar dein:                                -->
+  <!-- ===================================================================== -->
+<meta name="google-site-verification" content="pNOGXJ44Pt_otlBKI0X1dOU8PMldXS7tFoSqrBZjudY" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --teal: #0D8A7B;
+      --teal-dark: #075E54;
+      --teal-soft: #ECFDF9;
+      --bg: #F8FAFB;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      text-decoration: none;
+    }
+
+    .meta-strip {
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+    }
+
+    .meta-sep {
+      color: #CBD5E1;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Data & Security Section */
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .trust-box h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .trust-box p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+    }
+
+    .trust-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .trust-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .trust-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-links a:hover {
+      color: var(--teal);
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#FFFFFF" />
+            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Pharma Care</span>
+          <span class="brand-sub">Pharmacy Billing &amp; Inventory Management</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy-security">Data &amp; Backup</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">Android · Windows Desktop (.exe) · Web App</div>
+        <h1>Complete Pharmacy Billing, Inventory &amp; Udhari Khata Software</h1>
+        <p>
+          Pharma Care helps retail chemists and medical stores manage daily
+          medicine stock, batch &amp; expiry tracking, multi-format GST &amp; thermal invoices,
+          and customer Udhari Khata — fast, private, and offline-first.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="privacy.html">Read Privacy Policy</a>
+          <a class="btn-secondary" href="#contact">Contact Developer</a>
+        </div>
+
+        <div class="meta-strip">
+          <span>Offline-First Storage</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>A4, A5, Letter, Legal &amp; 80mm/58mm Thermal Print</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>100% Private User-Owned Backups</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Designed for Daily Medical Store Operations</h2>
+        <p class="section-desc">
+          Built specifically for Indian chemists and pharmacy operators who need reliable billing,
+          accurate stock control, and zero monthly subscription lock-in.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Smart Medicine Inventory</h3>
+            <p>
+              Track batch numbers, expiry dates, rack locations, generic salt composition, MRP,
+              purchase rates, low-stock limits, and automatic expiry warnings.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Multi-Format Billing Studio</h3>
+            <p>
+              Generate professional GST &amp; retail invoices in ISO A4, A5 Portrait/Landscape,
+              Letter, Legal, and 80mm/58mm thermal POS receipts with automatic stock deduction.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Udhari Khata &amp; UPI Reminders</h3>
+            <p>
+              Maintain customer credit (Udhari) and payment (Jama) ledgers with overdue alerts,
+              WhatsApp payment reminders, and dynamic UPI QR codes.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Sales Returns &amp; Profit Reports</h3>
+            <p>
+              Process item returns with automatic stock restoration, track daily cash/UPI/Udhari
+              collections, and export monthly GST &amp; inventory CSV reports.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Owner PIN Mode</h3>
+            <p>
+              Protect purchase rates, profit margins, and store settings behind a 4-digit Owner
+              PIN so counter staff can bill smoothly without viewing sensitive margins.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Automatic Offline &amp; Cloud Backup</h3>
+            <p>
+              Keep your business records safe with automatic local backups, daily rolling restore
+              points, portable compressed .zip exports, and optional user-owned Google Drive backup.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-security">
+      <div class="container">
+        <div class="trust-box">
+          <h2>Data Privacy &amp; Google Drive Backup Transparency</h2>
+          <p>
+            Pharma Care is built with a strict privacy-first architecture. Your
+            pharmacy inventory, bills, and customer ledgers stay on your own device. We do not
+            operate a central database that collects or reads your store records.
+          </p>
+          <ul class="trust-list">
+            <li>
+              <strong>Local-First Operation:</strong> All billing, stock, and Udhari records are
+              stored locally on your device or PC backup folder.
+            </li>
+            <li>
+              <strong>Optional Google Drive Backup:</strong> When a user voluntarily signs in with
+              Google to enable cloud backup/sync across their devices, Pharma Care only requests
+              limited non-sensitive access (<code>drive.appdata</code> and <code>drive.file</code>)
+              solely to save and restore the user's own Pharma Care backup files.
+            </li>
+            <li>
+              <strong>No Personal File Access or Data Selling:</strong> Pharma Care never reads
+              other personal files in your Google Drive and never sells, rents, or shares your data
+              with any third party.
+            </li>
+          </ul>
+          <a href="privacy.html">View full Privacy Policy &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Developer &amp; Support Contact</h2>
+        <p class="section-desc">
+          For support, privacy inquiries, or data assistance regarding Pharma Care,
+          please contact the developer directly.
+        </p>
+        <div class="card">
+          <h3>Prabhat Singh — Developer, Pharma Care</h3>
+          <p style="margin-top: 8px;">
+            Email: <a href="mailto:mr.prabhat000@gmail.com">mr.prabhat000@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pharma Care. Developed by Prabhat Singh.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:mr.prabhat000@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
