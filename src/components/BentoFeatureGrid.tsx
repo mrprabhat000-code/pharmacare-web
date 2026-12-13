@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react';
+import type { CSSProperties, PointerEvent } from 'react';
 import {
   PackageCheck,
   ReceiptText,
@@ -35,6 +35,7 @@ function getFeatureIcon(id: string) {
 
 function SpotlightCard({ feature }: { feature: BentoFeature }) {
   const Icon = getFeatureIcon(feature.id);
+  const isEmerald = feature.accent === 'emerald';
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -42,9 +43,14 @@ function SpotlightCard({ feature }: { feature: BentoFeature }) {
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
+  const spotStyle = {
+    '--spot-rgb': isEmerald ? '16, 185, 129' : '56, 189, 248',
+  } as CSSProperties;
+
   return (
     <article
       onPointerMove={handlePointerMove}
+      style={spotStyle}
       className={`bento-spotlight flex flex-col justify-between rounded-2xl p-6 sm:p-7 ${feature.spanClass}`}
     >
       <div>
@@ -54,16 +60,18 @@ function SpotlightCard({ feature }: { feature: BentoFeature }) {
           </span>
           <div
             className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-              feature.accent === 'emerald'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                : 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400'
+              isEmerald
+                ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
+                : 'border-sky-500/35 bg-sky-500/12 text-sky-400'
             }`}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
         </div>
 
-        <h3 className="text-xl font-bold text-white sm:text-2xl">{feature.title}</h3>
+        <h3 className="text-xl font-bold text-white sm:text-2xl leading-snug">
+          {feature.title}
+        </h3>
         <p className="mt-3 text-sm leading-relaxed text-slate-300 max-w-3xl">
           {feature.description}
         </p>
@@ -73,9 +81,7 @@ function SpotlightCard({ feature }: { feature: BentoFeature }) {
         {feature.specs.map((spec) => (
           <span
             key={spec}
-            className={
-              feature.accent === 'emerald' ? 'text-emerald-300/95' : 'text-cyan-300/95'
-            }
+            className={isEmerald ? 'text-emerald-300/95' : 'text-sky-300/95'}
           >
             {spec}
           </span>
@@ -92,17 +98,17 @@ export function BentoFeatureGrid() {
   return (
     <section
       id="features"
-      className="scroll-mt-20 border-t border-slate-800/70 py-20 md:py-28"
+      className="section-hairline scroll-mt-20 py-18 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p className="mb-2 font-mono text-xs font-medium text-emerald-400">
+          <p className="mb-2.5 font-mono text-xs font-semibold text-emerald-400">
             {fg.eyebrow}
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-balance">
             {fg.heading}
           </h2>
-          <p className="mt-3 text-base text-slate-300">
+          <p className="mt-3 text-base leading-relaxed text-slate-300">
             {fg.subheading}
           </p>
         </div>

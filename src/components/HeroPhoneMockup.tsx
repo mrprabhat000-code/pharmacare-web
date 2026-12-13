@@ -1,4 +1,5 @@
 import { useState, type PointerEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Package,
   Receipt,
@@ -17,22 +18,22 @@ type PhoneTabId = 'inventory' | 'billing' | 'udhari' | 'analytics';
 const CHIP_META = [
   {
     icon: BadgeIndianRupee,
-    position: 'xl:right-[calc(100%+10px)] xl:top-12',
+    position: 'xl:right-[calc(100%+12px)] xl:top-12',
     accent: 'text-emerald-400',
   },
   {
     icon: ShieldCheck,
-    position: 'xl:left-[calc(100%+10px)] xl:top-20',
-    accent: 'text-cyan-400',
+    position: 'xl:left-[calc(100%+12px)] xl:top-20',
+    accent: 'text-sky-400',
   },
   {
     icon: HardDrive,
-    position: 'xl:right-[calc(100%+10px)] xl:bottom-24',
-    accent: 'text-cyan-400',
+    position: 'xl:right-[calc(100%+12px)] xl:bottom-24',
+    accent: 'text-sky-400',
   },
   {
     icon: Printer,
-    position: 'xl:left-[calc(100%+10px)] xl:bottom-14',
+    position: 'xl:left-[calc(100%+12px)] xl:bottom-14',
     accent: 'text-emerald-400',
   },
 ];
@@ -57,8 +58,8 @@ export function HeroPhoneMockup() {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-y * 10).toFixed(2)),
-      ry: Number((x * 12).toFixed(2)),
+      rx: Number((-y * 9).toFixed(2)),
+      ry: Number((x * 11).toFixed(2)),
     });
   };
 
@@ -75,7 +76,7 @@ export function HeroPhoneMockup() {
       {/* Subtle radial glow behind phone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-emerald-500/20 via-cyan-500/15 to-transparent blur-3xl"
+        className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-tr from-emerald-500/22 via-sky-500/14 to-transparent blur-3xl"
       />
 
       {/* Relative anchor so floating chips stay strictly outside the 300px phone bezel */}
@@ -83,7 +84,7 @@ export function HeroPhoneMockup() {
         {/* 3D Tilt Android Phone Chassis */}
         <div
           data-testid="hero-phone-frame"
-          className="relative z-10 w-full rounded-[2.3rem] border border-slate-700/80 bg-[#070d1b] p-2.5 shadow-[0_28px_80px_rgba(0,0,0,0.75)] transition-transform duration-200 ease-out"
+          className="relative z-10 w-full rounded-[2.35rem] border border-slate-700/80 bg-gradient-to-b from-[#0c1427] to-[#060b17] p-2.5 shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.12)] transition-transform duration-200 ease-out"
           style={{
             transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             willChange: 'transform',
@@ -99,7 +100,7 @@ export function HeroPhoneMockup() {
           {/* Screen viewport */}
           <div className="overflow-hidden rounded-[1.85rem] border border-slate-800/90 bg-[#0B1325]">
             {/* App Top Bar inside phone */}
-            <div className="flex items-center justify-between bg-gradient-to-r from-[#0a7a6c] to-[#0c8d7d] px-3.5 py-2.5 text-white">
+            <div className="flex items-center justify-between bg-gradient-to-r from-[#0a7a6c] to-[#0e9384] px-3.5 py-2.5 text-white">
               <div className="flex items-center gap-2 min-w-0">
                 <img
                   src={OFFICIAL_LINKS.appIcon}
@@ -123,6 +124,14 @@ export function HeroPhoneMockup() {
             {/* Screen Body */}
             <div className="h-[365px] overflow-hidden bg-[#0A1120]">
               <div className="flex h-full flex-col justify-between p-3.5 text-left">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeTab}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  >
                 {activeTab === 'inventory' && (
                   <div className="space-y-3" data-testid="phone-tab-inventory">
                     <div className="grid grid-cols-3 gap-2 text-center">
@@ -315,6 +324,8 @@ export function HeroPhoneMockup() {
                     </div>
                   </div>
                 )}
+                  </motion.div>
+                </AnimatePresence>
 
                 <div className="pt-2 text-center font-mono text-[10px] text-slate-500">
                   {pm.tapHint}
@@ -347,9 +358,9 @@ export function HeroPhoneMockup() {
                     aria-selected={isActive}
                     aria-label={tab.label}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition-colors ${
+                    className={`flex flex-col items-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition-all duration-200 ${
                       isActive
-                        ? 'bg-emerald-500/18 text-emerald-300'
+                        ? 'bg-emerald-500/20 text-emerald-300 shadow-[inset_0_1px_0_rgba(52,211,153,0.25)]'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -370,7 +381,7 @@ export function HeroPhoneMockup() {
             return (
               <div
                 key={idx}
-                className={`xl:absolute ${meta.position} xl:w-[166px] z-20 flex items-center gap-2 rounded-xl border border-slate-700/75 bg-[#0A1120]/92 px-2.5 py-2 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)]`}
+                className={`xl:absolute ${meta.position} xl:w-[188px] z-20 flex items-center gap-2.5 rounded-xl border border-slate-700/75 bg-[#0b1326]/92 px-3 py-2.5 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.08)]`}
               >
                 <Icon className={`h-4 w-4 shrink-0 ${meta.accent}`} aria-hidden="true" />
                 <div className="min-w-0">

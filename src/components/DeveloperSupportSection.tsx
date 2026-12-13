@@ -4,6 +4,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   ExternalLink,
   HeartHandshake,
   Mail,
@@ -56,6 +57,8 @@ export function DeveloperSupportSection() {
   const [customInput, setCustomInput] = useState('');
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedQrPhone, setCopiedQrPhone] = useState(false);
+  const [downloadedQr, setDownloadedQr] = useState(false);
   const [photoFailed, setPhotoFailed] = useState(false);
 
   const parsedCustom = useMemo(() => parseSupportAmount(customInput), [customInput]);
@@ -131,6 +134,89 @@ export function DeveloperSupportSection() {
     }
   };
 
+  const handleCopyQrPhone = async () => {
+    const ok = await copyTextSafe(DEVELOPER_UPI_CONFIG.phoneRaw);
+    if (ok) {
+      setCopiedQrPhone(true);
+      window.setTimeout(() => setCopiedQrPhone(false), 2400);
+    }
+  };
+
+  const handleDownloadQrCard = async () => {
+    try {
+      const cardCanvas = document.createElement('canvas');
+      cardCanvas.width = 640;
+      cardCanvas.height = 800;
+      const ctx = cardCanvas.getContext('2d');
+      if (!ctx) return;
+
+      // Crisp pure-white scannable UPI card
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+
+      // Subtle emerald top accent bar
+      ctx.fillStyle = '#10B981';
+      ctx.fillRect(0, 0, cardCanvas.width, 12);
+
+      // Header text
+      ctx.fillStyle = '#0F766E';
+      ctx.font = '600 20px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PHARMA CARE · DEVELOPER SUPPORT', cardCanvas.width / 2, 68);
+
+      ctx.fillStyle = '#040812';
+      ctx.font = '700 34px system-ui, -apple-system, sans-serif';
+      ctx.fillText(DEVELOPER_UPI_CONFIG.payeeName, cardCanvas.width / 2, 114);
+
+      // High-res scannable QR code on offscreen canvas
+      const qrCanvas = document.createElement('canvas');
+      await QRCode.toCanvas(qrCanvas, upiUri, {
+        width: 440,
+        margin: 2,
+        errorCorrectionLevel: 'M',
+        color: { dark: '#040812', light: '#FFFFFF' },
+      });
+
+      const qrX = (cardCanvas.width - qrCanvas.width) / 2;
+      const qrY = 148;
+      ctx.drawImage(qrCanvas, qrX, qrY);
+
+      // Footer details
+      ctx.fillStyle = '#040812';
+      ctx.font = '700 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(`UPI ID: ${DEVELOPER_UPI_CONFIG.upiId}`, cardCanvas.width / 2, 640);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(`Phone: ${DEVELOPER_UPI_CONFIG.phoneDisplay}`, cardCanvas.width / 2, 682);
+
+      if (formattedActiveAmount) {
+        ctx.fillStyle = '#059669';
+        ctx.font = '700 24px system-ui, -apple-system, sans-serif';
+        ctx.fillText(`Amount: ${formattedActiveAmount}`, cardCanvas.width / 2, 728);
+      } else {
+        ctx.fillStyle = '#64748B';
+        ctx.font = '500 18px system-ui, -apple-system, sans-serif';
+        ctx.fillText('Scan with GPay · PhonePe · Paytm · BHIM · Any UPI App', cardCanvas.width / 2, 732);
+      }
+
+      const dataUrl = cardCanvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = formattedActiveAmount
+        ? `Prabhat-Singh-UPI-QR-${activeAmount}.png`
+        : 'Prabhat-Singh-PharmaCare-UPI-QR.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setDownloadedQr(true);
+      window.setTimeout(() => setDownloadedQr(false), 2600);
+    } catch (err) {
+      console.error('Failed to export UPI QR image:', err);
+    }
+  };
+
   const customErrorMessage =
     parsedCustom.error === 'invalid'
       ? copy.amountErrorInvalid
@@ -149,12 +235,12 @@ export function DeveloperSupportSection() {
     <section
       id="support"
       aria-labelledby="developer-support-heading"
-      className="scroll-mt-20 border-t border-slate-800/70 py-20 md:py-28"
+      className="section-hairline scroll-mt-20 bg-gradient-to-b from-[#060f22]/45 via-transparent to-transparent py-18 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12 max-w-3xl">
-          <p className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-medium text-emerald-400">
+          <p className="mb-2.5 inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-400">
             <HeartHandshake className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{copy.eyebrow}</span>
           </p>
@@ -174,8 +260,8 @@ export function DeveloperSupportSection() {
           {/* Left Column: Developer Identity, Direct Contact & Voluntary Guarantee */}
           <div className="space-y-6">
             {/* Developer Identity & Contact Card */}
-            <div className="rounded-3xl p-6 sm:p-8 obsidian-surface">
-              <p className="font-mono text-xs font-medium text-cyan-300">
+            <div className="obsidian-elevated rounded-3xl p-6 sm:p-8">
+              <p className="font-mono text-xs font-semibold text-sky-300">
                 {copy.developerCardEyebrow}
               </p>
 
@@ -332,7 +418,7 @@ export function DeveloperSupportSection() {
           </div>
 
           {/* Right Column: Interactive Live UPI QR Code Generator */}
-          <div className="rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#0b1528]/92 to-[#060c1a]/95 p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+          <div className="obsidian-elevated rounded-3xl !border-emerald-500/30 p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-xl font-bold tracking-tight text-white">
@@ -473,51 +559,92 @@ export function DeveloperSupportSection() {
               </div>
             </div>
 
-            {/* Official UPI ID Copy Bar */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#050a16]/90 px-4 py-3">
-              <div className="min-w-0">
-                <p className="text-[11px] font-medium text-slate-400">{copy.upiIdLabel}</p>
-                <p
-                  data-testid="developer-upi-id"
-                  className="truncate font-mono text-sm font-bold text-emerald-300"
+            {/* Official UPI ID & Mobile Number Copy Bars */}
+            <div className="mt-5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#050a16]/90 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium text-slate-400">{copy.upiIdLabel}</p>
+                  <p
+                    data-testid="developer-upi-id"
+                    className="truncate font-mono text-sm font-bold text-emerald-300"
+                  >
+                    {DEVELOPER_UPI_CONFIG.upiId}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
                 >
-                  {DEVELOPER_UPI_CONFIG.upiId}
-                </p>
+                  {copiedUpi ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{copy.copiedUpiBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{copy.copyUpiBtn}</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyUpi}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-emerald-400"
-              >
-                {copiedUpi ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{copy.copiedUpiBtn}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{copy.copyUpiBtn}</span>
-                  </>
-                )}
-              </button>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#050a16]/90 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium text-slate-400">{copy.upiPhoneLabel}</p>
+                  <p className="truncate font-mono text-sm font-bold text-cyan-300 tabular-nums">
+                    {DEVELOPER_UPI_CONFIG.phoneRaw}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyQrPhone}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/25 focus-visible:outline-2 focus-visible:outline-cyan-400"
+                >
+                  {copiedQrPhone ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{copy.copiedUpiPhoneBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{copy.copyUpiPhoneBtn}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
-            {/* Direct Mobile UPI App Intent Button */}
-            <a
-              href={upiUri}
-              data-testid="developer-upi-pay-link"
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_28px_rgba(16,185,129,0.32)] transition-all duration-150 hover:bg-emerald-400 hover:shadow-[0_0_36px_rgba(16,185,129,0.48)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+            {/* Primary Save QR Image Button (avoids NPCI P2P browser intent risk warnings) */}
+            <button
+              type="button"
+              onClick={handleDownloadQrCard}
+              data-testid="developer-upi-download-btn"
+              className="btn-primary-glow mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-center text-sm font-bold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
-              <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                {formattedActiveAmount
-                  ? `${copy.payViaUpiAppBtn} (${formattedActiveAmount})`
-                  : copy.payViaUpiAppBtn}
-              </span>
-            </a>
+              {downloadedQr ? (
+                <>
+                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{copy.downloadedQrBtn}</span>
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {formattedActiveAmount
+                      ? `${copy.downloadQrBtn} (${formattedActiveAmount})`
+                      : copy.downloadQrBtn}
+                  </span>
+                </>
+              )}
+            </button>
 
-            <p className="mt-3 text-center font-mono text-[11px] text-slate-400">
+            <p className="mt-3 text-center text-xs leading-relaxed text-slate-300">
+              {copy.galleryScanTip}
+            </p>
+            <p className="mt-2 text-center font-mono text-[11px] text-slate-400">
               {copy.supportedAppsLabel}
             </p>
           </div>

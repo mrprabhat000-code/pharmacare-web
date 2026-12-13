@@ -12,17 +12,17 @@ export function ScrollReveal({
   children,
   className,
   delay = 0,
-  yOffset = 22,
+  yOffset = 18,
 }: ScrollRevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.06 }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.992 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.6,
+        duration: 0.58,
         delay,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >

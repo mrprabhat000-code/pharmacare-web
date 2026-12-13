@@ -275,7 +275,12 @@ export interface SiteDictionary {
     upiIdLabel: string;
     copyUpiBtn: string;
     copiedUpiBtn: string;
-    payViaUpiAppBtn: string;
+    upiPhoneLabel: string;
+    copyUpiPhoneBtn: string;
+    copiedUpiPhoneBtn: string;
+    downloadQrBtn: string;
+    downloadedQrBtn: string;
+    galleryScanTip: string;
     supportedAppsLabel: string;
     qrCanvasAria: string;
   };
@@ -945,7 +950,13 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
       upiIdLabel: 'Official UPI ID',
       copyUpiBtn: 'Copy UPI ID',
       copiedUpiBtn: 'UPI ID Copied!',
-      payViaUpiAppBtn: 'Pay via UPI App',
+      upiPhoneLabel: 'UPI Mobile Number',
+      copyUpiPhoneBtn: 'Copy Number',
+      copiedUpiPhoneBtn: 'Number Copied!',
+      downloadQrBtn: 'Save QR Image to Scan in UPI App',
+      downloadedQrBtn: 'QR Image Saved!',
+      galleryScanTip:
+        'Tip: Scan this QR directly, or tap Save QR and choose "Upload from Gallery" inside GPay, PhonePe, or Paytm (works without UPI link risk alerts).',
       supportedAppsLabel: 'Works with GPay · PhonePe · Paytm · BHIM · Any UPI App',
       qrCanvasAria: 'UPI QR code for Prabhat Singh at pharmacare@nyes',
     },
@@ -1616,7 +1627,13 @@ export const TRANSLATIONS: Record<Language, SiteDictionary> = {
       upiIdLabel: 'आधिकारिक UPI ID',
       copyUpiBtn: 'UPI ID कॉपी करें',
       copiedUpiBtn: 'UPI ID कॉपी हो गई!',
-      payViaUpiAppBtn: 'UPI ऐप से पेमेंट करें',
+      upiPhoneLabel: 'UPI मोबाइल नंबर',
+      copyUpiPhoneBtn: 'नंबर कॉपी करें',
+      copiedUpiPhoneBtn: 'नंबर कॉपी हुआ!',
+      downloadQrBtn: 'QR इमेज सेव करें (UPI ऐप से स्कैन करें)',
+      downloadedQrBtn: 'QR इमेज सेव हो गई!',
+      galleryScanTip:
+        'टिप: इस QR को सीधे स्कैन करें, या QR सेव करके GPay, PhonePe या Paytm में "Upload from Gallery" चुनें — या सीधे UPI ID / 9696971627 पर पेमेंट करें।',
       supportedAppsLabel: 'GPay · PhonePe · Paytm · BHIM व सभी UPI ऐप्स पर कार्यरत',
       qrCanvasAria: 'प्रभात सिंह (pharmacare@nyes) के लिए UPI QR कोड',
     },

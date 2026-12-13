@@ -221,11 +221,11 @@ export function AmbientBackdrop() {
           if (dSq < linkDistSq) {
             const closeness = 1 - Math.sqrt(dSq) / linkDist;
             const depthBoost = (a.depth + b.depth) * 0.5;
-            const alpha = closeness * 0.19 * depthBoost;
+            const alpha = closeness * 0.14 * depthBoost;
             ctx.strokeStyle =
               a.accent === 'emerald'
                 ? `rgba(16, 185, 129, ${alpha.toFixed(3)})`
-                : `rgba(6, 182, 212, ${alpha.toFixed(3)})`;
+                : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -355,7 +355,7 @@ export function AmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#040812]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030712]"
     >
       {/* Layer 1: Slow GPU-composited drifting aurora light fields */}
       <div
@@ -382,7 +382,7 @@ export function AmbientBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 85% 75% at 50% 35%, transparent 35%, rgba(4, 8, 18, 0.56) 100%)',
+            'radial-gradient(ellipse 85% 75% at 50% 35%, transparent 34%, rgba(3, 7, 18, 0.6) 100%)',
         }}
       />
     </div>

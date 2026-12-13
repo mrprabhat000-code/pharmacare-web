@@ -13,11 +13,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.35,
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.25,
       autoRaf: false,
     });
 
@@ -41,8 +40,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
       event.preventDefault();
       lenis.scrollTo(dest, {
-        offset: -72,
-        duration: 1.1,
+        offset: -76,
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       });
 
       if (window.history?.replaceState) {
